@@ -1,0 +1,587 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Sebuah Surat Untukmu</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+
+/* BASIC */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #111012;
+    color: #e9e1df;
+    font-family: 'Inter', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+.background {
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+
+    background:
+        radial-gradient(
+            ellipse at 50% 20%,
+            #382027 0%,
+            transparent 55%
+        ),
+        linear-gradient(
+            180deg,
+            #151214,
+            #0d0c0e
+        );
+}
+
+.grain {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    opacity: .07;
+
+    background-image: url(
+        "data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E"
+    );
+}
+
+.container {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 35px 22px;
+}
+
+/* OPENING */
+
+.intro {
+    max-width: 600px;
+    width: 100%;
+    text-align: center;
+    animation: fadeIn 2s ease;
+}
+
+.eyebrow {
+    color: #ad7883;
+    font-size: 10px;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    margin-bottom: 38px;
+}
+
+.intro h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(38px, 8vw, 65px);
+    line-height: 1.2;
+    font-weight: 400;
+}
+
+.intro h1 em {
+    color: #bb858e;
+}
+
+.intro p {
+    color: #92898c;
+    font-size: 13px;
+    line-height: 2;
+    margin: 27px 0 40px;
+    font-weight: 300;
+}
+
+button {
+    cursor: pointer;
+    font-family: 'Inter', sans-serif;
+    transition: .35s ease;
+}
+
+.open-btn {
+    background: transparent;
+    border: 1px solid #91616b;
+    padding: 16px 32px;
+    color: #d6afb5;
+    letter-spacing: 3px;
+    font-size: 10px;
+    text-transform: uppercase;
+}
+
+.open-btn:hover {
+    background: #91616b;
+    color: white;
+    box-shadow: 0 0 30px #91616b33;
+}
+
+/* LETTER */
+
+.letter {
+    display: none;
+    max-width: 680px;
+    width: 100%;
+    margin: auto;
+    padding: 55px 25px;
+    animation: appear 1.5s ease;
+}
+
+.letter.active {
+    display: block;
+}
+
+.letter-header {
+    text-align: center;
+    margin-bottom: 60px;
+}
+
+.letter-header .eyebrow {
+    margin-bottom: 24px;
+}
+
+.letter-header h2 {
+    font-family: 'Playfair Display', serif;
+    font-weight: 400;
+    font-size: clamp(35px, 7vw, 48px);
+}
+
+.line {
+    width: 55px;
+    height: 1px;
+    background: #95636e;
+    margin: 28px auto;
+}
+
+/* LETTER CONTENT */
+
+.letter-body {
+    color: #c0b8b9;
+    font-size: 14px;
+    font-weight: 300;
+    line-height: 2.2;
+    text-align: justify;
+}
+
+.letter-body p {
+    margin-bottom: 25px;
+}
+
+.letter-body .emphasis {
+    font-family: 'Playfair Display', serif;
+    color: #d4a3ab;
+    font-size: 19px;
+    font-style: italic;
+    text-align: center;
+    margin: 42px 0;
+}
+
+/* SIGNATURE */
+
+.signature {
+    margin-top: 55px;
+    color: #c18b94;
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 22px;
+    line-height: 1.8;
+}
+
+.signature span {
+    display: block;
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    color: #82787b;
+    font-style: normal;
+    margin-top: 8px;
+}
+
+/* CLOSING */
+
+.closing {
+    text-align: center;
+    margin-top: 85px;
+    padding: 50px 15px;
+    border-top: 1px solid #382c30;
+}
+
+.closing p {
+    font-family: 'Playfair Display', serif;
+    color: #c998a0;
+    font-size: clamp(20px, 4vw, 26px);
+    line-height: 1.8;
+    font-style: italic;
+}
+
+.closing small {
+    display: block;
+    color: #70676a;
+    font-size: 10px;
+    letter-spacing: 3px;
+    margin-top: 35px;
+}
+
+/* FOOTER */
+
+.back-btn {
+    display: block;
+    margin: 45px auto 0;
+    background: transparent;
+    border: none;
+    color: #8d737a;
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+.back-btn:hover {
+    color: #d6afb5;
+}
+
+.footer {
+    text-align: center;
+    color: #51494c;
+    font-size: 9px;
+    letter-spacing: 3px;
+    padding-bottom: 25px;
+}
+
+/* ANIMATION */
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* MOBILE */
+
+@media(max-width: 500px) {
+
+    .letter {
+        padding: 35px 5px;
+    }
+
+    .letter-body {
+        font-size: 13px;
+        line-height: 2.1;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="background"></div>
+<div class="grain"></div>
+
+<main class="container">
+
+    <!-- OPENING PAGE -->
+
+    <section class="intro" id="intro">
+
+        <div class="eyebrow">
+            A letter from my heart
+        </div>
+
+        <h1>
+            Ada sesuatu<br>
+            yang ingin <em>kusampaikan.</em>
+        </h1>
+
+        <p>
+            Tidak semua kesalahan bisa diperbaiki
+            hanya dengan kata-kata.<br>
+            Namun, ada beberapa hal yang tetap
+            layak untuk diungkapkan.
+        </p>
+
+        <button class="open-btn" onclick="openLetter()">
+            Buka surat ini
+        </button>
+
+    </section>
+
+
+    <!-- LETTER PAGE -->
+
+    <section class="letter" id="letter">
+
+        <header class="letter-header">
+
+            <div class="eyebrow">
+                Sebuah permintaan maaf
+            </div>
+
+            <h2>Untukmu, Nadlyne <3</h2>
+
+            <div class="line"></div>
+
+        </header>
+
+
+        <article class="letter-body">
+
+            <p>
+                Aku tidak tahu harus memulai dari mana,
+                tetapi ada sesuatu yang benar-benar ingin
+                kusampaikan kepadamu. Kali ini, aku tidak
+                ingin mencari pembenaran atas apa yang
+                telah terjadi. Aku hanya ingin mengakui
+                kesalahanku dan menyampaikan penyesalan
+                yang mungkin selama ini belum bisa
+                kuutarakan dengan baik.
+            </p>
+
+            <p>
+                Aku sadar bahwa sikapku terhadap temanmu
+                merupakan sesuatu yang tidak sepantasnya
+                kulakukan. Meskipun pada awalnya percakapan
+                tersebut bermula dari pancingan dan candaan
+                yang kemudian kutanggapi dengan candaan
+                pula, bukan berarti responsku menjadi
+                sesuatu yang dapat dibenarkan.
+            </p>
+
+            <p>
+                Aku memang tidak pernah memiliki niat
+                untuk menanggapi perkataan tersebut secara
+                serius, apalagi benar-benar merealisasikannya.
+                Namun, sekarang aku menyadari bahwa
+                persoalannya bukan semata-mata tentang
+                apa yang sebenarnya ada dalam pikiranku,
+                melainkan juga tentang bagaimana tindakanku
+                dapat dipandang dan bagaimana hal tersebut
+                memengaruhi perasaanmu.
+            </p>
+
+            <p>
+                Aku seharusnya tahu batas. Aku seharusnya
+                mampu membedakan mana candaan yang masih
+                pantas dan mana yang justru dapat melampaui
+                batas penghargaan terhadap seseorang
+                yang kucintai. Aku terlalu menganggap
+                enteng situasi tersebut tanpa memikirkan
+                bagaimana perasaanmu apabila mengetahui
+                atau melihatnya.
+            </p>
+
+            <p class="emphasis">
+                Dan untuk itu, aku sungguh meminta maaf.
+            </p>
+
+            <p>
+                Aku tidak ingin menjadikan pancingan
+                temanmu sebagai alasan untuk melepaskan
+                tanggung jawab atas responsku sendiri.
+                Bagaimanapun, akulah yang memilih untuk
+                menanggapi. Akulah yang seharusnya mampu
+                mengendalikan perkataan dan sikapku.
+                Kesalahan itu tetap menjadi tanggung jawabku.
+            </p>
+
+            <p>
+                Aku bisa membayangkan betapa tidak
+                menyenangkannya mengetahui bahwa seseorang
+                yang seharusnya menjaga perasaanmu justru
+                memperlihatkan sikap seperti itu kepada
+                orang lain. Aku mungkin tidak sepenuhnya
+                memahami apa yang kamu rasakan, tetapi
+                aku tidak ingin mengecilkan kekecewaanmu
+                ataupun menganggapnya sebagai sesuatu
+                yang berlebihan.
+            </p>
+
+            <p>
+                Aku menyesal karena telah menempatkanmu
+                dalam situasi yang membuatmu harus
+                mempertanyakan sikap dan kesungguhanku
+                dalam menghargai hubungan ini.
+            </p>
+
+            <p>
+                Aku tidak akan meminta kamu untuk segera
+                memaafkanku, apalagi berpura-pura bahwa
+                semuanya baik-baik saja. Aku tahu
+                kepercayaan dan rasa aman tidak dapat
+                dipulihkan hanya dengan beberapa paragraf
+                permintaan maaf. Keduanya membutuhkan
+                waktu, konsistensi, dan perubahan
+                yang benar-benar dapat kamu lihat.
+            </p>
+
+            <p>
+                Aku hanya ingin kamu tahu bahwa aku tidak
+                pernah menganggap remeh keberadaanmu
+                dalam hidupku. Dan justru karena aku
+                menghargai hubungan ini, aku seharusnya
+                bisa bersikap jauh lebih bijaksana
+                daripada yang telah kutunjukkan.
+            </p>
+
+            <p>
+                Aku ingin belajar dari kesalahan ini.
+                Bukan sekadar berjanji untuk tidak
+                mengulanginya, melainkan benar-benar
+                memahami batasan, menjaga sikap, dan
+                menghargai perasaanmu bahkan dalam
+                situasi yang menurutku hanya sebatas candaan.
+            </p>
+
+            <p class="emphasis">
+                Maaf karena aku gagal menjaga sesuatu
+                yang seharusnya kujaga.
+            </p>
+
+            <p>
+                Maaf karena sikapku membuatmu terluka.
+                Dan maaf karena aku baru menyadari betapa
+                pentingnya hal-hal yang seharusnya sejak
+                awal kupahami.
+            </p>
+
+            <p>
+                Aku tidak bisa mengubah apa yang sudah
+                terjadi. Namun, aku masih memiliki
+                kesempatan untuk bertanggung jawab
+                atas apa yang kulakukan setelahnya.
+            </p>
+
+            <p>
+                Jika suatu saat kamu bersedia memberiku
+                kesempatan, aku ingin membuktikan bahwa
+                penyesalanku bukan sekadar rangkaian kata
+                yang indah untuk dibaca, melainkan sesuatu
+                yang benar-benar tercermin dalam sikap
+                dan tindakanku.
+            </p>
+
+        </article>
+
+
+        <!-- SIGNATURE -->
+
+        <div class="signature">
+
+            Aku menyayangimu,<br>
+            dan aku sungguh menyesal.
+
+            <span>Dengan segala ketulusan.</span>
+
+        </div>
+
+
+        <!-- CLOSING -->
+
+        <section class="closing">
+
+            <p>
+                "Aku tidak bisa mengubah
+                apa yang telah terjadi,
+                tetapi aku bisa memilih
+                untuk menjadi lebih baik
+                setelahnya."
+            </p>
+
+            <small>
+                SEBUAH SURAT YANG DITULIS DENGAN TULUS
+            </small>
+
+        </section>
+
+
+        <button class="back-btn" onclick="backToStart()">
+            ← Kembali ke awal
+        </button>
+
+        <footer class="footer">
+            MADE WITH SINCERITY
+        </footer>
+
+    </section>
+
+</main>
+
+
+<!-- BACKGROUND MUSIC -->
+
+<audio id="backgroundMusic" loop preload="auto">
+    <source src="when-i-was-your-man.mp3" type="audio/mpeg">
+</audio>
+
+
+<!-- JAVASCRIPT -->
+
+<script>
+
+function openLetter() {
+
+    document.getElementById("intro").style.display = "none";
+
+    const letter = document.getElementById("letter");
+
+    letter.classList.add("active");
+
+    const music = document.getElementById("backgroundMusic");
+
+    music.volume = 0.35;
+
+    music.play().catch(error => {
+        console.log("Musik tidak dapat diputar:", error);
+    });
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+
+}
+
+function backToStart() {
+
+    document.getElementById("letter").classList.remove("active");
+
+    document.getElementById("intro").style.display = "block";
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+
+}
+
+</script>
+
+</body>
+</html>
